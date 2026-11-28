@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotapool"
+version = "0.1.0"
+description = "One local endpoint for all your own AI API keys — rotation, cooldown and usage counters"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Nguyen Dang Khoa" },
+]
+requires-python = ">=3.11"
+keywords = ["ai", "api-keys", "proxy", "rate-limit", "vibe-coding", "cli"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Software Development",
+]
+
+[project.urls]
+Homepage = "https://github.com/ngdangkhoa-dev/quotapool"
+
+[project.scripts]
+quotapool = "quotapool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quotapool*"]

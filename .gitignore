@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+
+# QuotaPool runtime state (counters only — but still local runtime data)
+.quotapool/
+
+# Local config (names env variables; keep your own copy out of the repo)
+quotapool.toml
+!examples/quotapool.toml
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

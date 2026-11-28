@@ -1,0 +1,40 @@
+# QuotaPool example configuration.
+#
+# Copy this file to "quotapool.toml" and adjust. IMPORTANT: this file names
+# environment variables that HOLD your keys — it never contains key values.
+# Set the variables in your shell, e.g.:
+#   export GEMINI_API_KEY_1="..."
+#   export GEMINI_API_KEY_2="..."
+#   export GROQ_API_KEY_1="..."
+# Keys whose variable is unset are simply skipped.
+
+[server]
+host = "127.0.0.1"          # localhost only — do not expose this proxy
+port = 8799
+upstream_timeout = 120      # seconds
+
+# Routing: model-name pattern (fnmatch) -> provider name.
+# First matching rule wins.
+[routing]
+"gemini-*" = "gemini"
+"openai/*" = "groq"
+"llama-*" = "groq"
+"qwen-*" = "groq"
+
+[providers.gemini]
+# Gemini through its OpenAI-compatible endpoint.
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+keys_env = ["GEMINI_API_KEY_1", "GEMINI_API_KEY_2"]
+
+[providers.groq]
+base_url = "https://api.groq.com/openai/v1/chat/completions"
+keys_env = ["GROQ_API_KEY_1", "GROQ_API_KEY_2"]
+# Groq rejects unusual User-Agents with 403, so QuotaPool always sends a
+# normal browser User-Agent upstream. Override per provider if needed:
+# user_agent = "Mozilla/5.0 ..."
+
+[cooldown]
+rate_limit_seconds = 60     # plain 429 -> short cooldown
+quota_seconds = 3600        # 429 that looks like daily-quota exhaustion
+quota_keywords = ["quota", "daily", "per day", "resource_exhausted",
+                  "resource has been exhausted"]
